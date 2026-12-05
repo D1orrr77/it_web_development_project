@@ -5,6 +5,23 @@
   const burger = document.querySelector(".burger");
   const menu = document.querySelector("#menu");
   const progress = document.querySelector("#progress");
+  const langButtons = [...document.querySelectorAll("[data-set-lang]")];
+
+  // Language switcher
+  function setLanguage(selectedLang, activeButton) {
+    if (selectedLang) {
+      body.dataset.lang = selectedLang;
+    }
+    langButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn === activeButton));
+    });
+  }
+
+  langButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.setLang, button);
+    });
+  });
 
   // Mobile navigation
   if (burger && menu) {
@@ -14,11 +31,14 @@
       burger.setAttribute("aria-label", opened ? "Menyuni ochish" : "Menyuni yopish");
       menu.classList.toggle("is-open", !opened);
     });
-    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      burger.setAttribute("aria-expanded", "false");
-      burger.setAttribute("aria-label", "Menyuni ochish");
-      menu.classList.remove("is-open");
-    }));
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Menyuni ochish");
+        menu.classList.remove("is-open");
+      });
+    });
   }
 
   // Reading progress
@@ -31,36 +51,28 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  // Language switcher
-  document.querySelectorAll("[data-set-lang]").forEach(button => {
-    button.addEventListener("click", () => {
-      const language = button.dataset.setLang;
-      body.dataset.lang = language;
-      document.querySelectorAll("[data-set-lang]").forEach(item => {
-        item.setAttribute("aria-pressed", String(item === button));
-      });
-    });
-  });
-
   // Tabs
   const tabs = [...document.querySelectorAll(".tab[data-tool]")];
   const panels = [...document.querySelectorAll(".tool[role='tabpanel']")];
+
   function activateTool(name) {
-    tabs.forEach(tab => {
+    tabs.forEach((tab) => {
       const active = tab.dataset.tool === name;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
     });
-    panels.forEach(panel => {
+
+    panels.forEach((panel) => {
       const active = panel.dataset.tool === name;
       panel.classList.toggle("is-active", active);
       panel.hidden = !active;
     });
   }
+
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => activateTool(tab.dataset.tool));
-    tab.addEventListener("keydown", event => {
+    tab.addEventListener("keydown", (event) => {
       if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
       let next = index;
@@ -72,27 +84,38 @@
       activateTool(tabs[next].dataset.tool);
     });
   });
-  document.querySelectorAll("[data-open-tool]").forEach(link => {
+
+  document.querySelectorAll("[data-open-tool]").forEach((link) => {
     link.addEventListener("click", () => activateTool(link.dataset.openTool));
   });
 
   // Copy example snippets
-  document.querySelectorAll("[data-copy]").forEach(button => {
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    let resetTimer = null;
     button.addEventListener("click", async () => {
-      const text = button.parentElement.querySelector(".prompt__text")?.textContent.trim() || "";
+      const text = button.parentElement?.querySelector(".prompt__text")?.textContent.trim() || "";
+      if (!text) return;
+
       try {
         await navigator.clipboard.writeText(text);
         button.textContent = "Nusxa olindi";
       } catch {
         const field = document.createElement("textarea");
         field.value = text;
-        document.body.appendChild(field);
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        body.appendChild(field);
         field.select();
         document.execCommand("copy");
         field.remove();
         button.textContent = "Nusxa olindi";
       }
-      window.setTimeout(() => button.textContent = "Nusxa olish", 1500);
+
+      clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        button.textContent = "Nusxa olish";
+      }, 1500);
     });
   });
 
@@ -100,12 +123,18 @@
   const checks = [...document.querySelectorAll(".check input[type='checkbox']")];
   const meterFill = document.querySelector("#meter-fill");
   const meterText = document.querySelector("#meter-text");
+
   function updateMeter() {
-    const count = checks.filter(input => input.checked).length;
-    if (meterFill) meterFill.style.width = `${checks.length ? count / checks.length * 100 : 0}%`;
-    if (meterText) meterText.textContent = `${count} / ${checks.length} bajarildi`;
+    const count = checks.filter((input) => input.checked).length;
+    if (meterFill) {
+      meterFill.style.width = `${checks.length ? (count / checks.length) * 100 : 0}%`;
+    }
+    if (meterText) {
+      meterText.textContent = `${count} / ${checks.length} bajarildi`;
+    }
   }
-  checks.forEach(input => input.addEventListener("change", updateMeter));
+
+  checks.forEach((input) => input.addEventListener("change", updateMeter));
   updateMeter();
 
   // Vocabulary search
@@ -113,17 +142,21 @@
   const vocabRows = [...document.querySelectorAll("#vocab-body tr")];
   const vocabCount = document.querySelector("#vocab-count");
   const vocabEmpty = document.querySelector("#vocab-empty");
+
   function filterVocabulary() {
     const query = (vocabSearch?.value || "").trim().toLocaleLowerCase();
     let visible = 0;
-    vocabRows.forEach(row => {
+
+    vocabRows.forEach((row) => {
       const match = row.textContent.toLocaleLowerCase().includes(query);
       row.hidden = !match;
       if (match) visible++;
     });
+
     if (vocabCount) vocabCount.textContent = `${visible} ta so‘z`;
     if (vocabEmpty) vocabEmpty.hidden = visible !== 0;
   }
+
   if (vocabSearch) {
     vocabSearch.addEventListener("input", filterVocabulary);
     filterVocabulary();
@@ -136,67 +169,98 @@
   const speed = document.querySelector("#speed");
   const speechNote = document.querySelector("#speech-note");
   const supportsSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-  if (speechNote && !supportsSpeech) speechNote.hidden = false;
-  let speechIndex = 0;
-  function stopSpeech() {
-    if (supportsSpeech) window.speechSynthesis.cancel();
-    speechRows.forEach(row => row.classList.remove("is-playing"));
+
+  if (speechNote && !supportsSpeech) {
+    speechNote.hidden = false;
   }
-  function speak(text, row, rate = Number(speed?.value || 0.9), onend) {
+
+  let isPlayingSequence = false;
+
+  function stopSpeech() {
+    isPlayingSequence = false;
+    if (supportsSpeech) {
+      window.speechSynthesis.cancel();
+    }
+    speechRows.forEach((row) => row.classList.remove("is-playing"));
+  }
+
+  function speak(text, row, rate = Number(speed?.value || 0.9), onend, cancelExisting = true) {
     if (!supportsSpeech) {
       if (speechNote) speechNote.hidden = false;
       return;
     }
-    stopSpeech();
+    if (!text) {
+      if (onend) onend();
+      return;
+    }
+
+    if (cancelExisting) {
+      window.speechSynthesis.cancel();
+      speechRows.forEach((item) => item.classList.remove("is-playing"));
+    }
+
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-US";
-    utterance.rate = rate;
+    utterance.rate = Number.isFinite(rate) && rate > 0 ? rate : 0.9;
+
     if (row) row.classList.add("is-playing");
+
     utterance.onend = () => {
       if (row) row.classList.remove("is-playing");
       if (onend) onend();
     };
-    utterance.onerror = () => row?.classList.remove("is-playing");
+
+    utterance.onerror = () => {
+      if (row) row.classList.remove("is-playing");
+      if (onend) onend();
+    };
+
     window.speechSynthesis.speak(utterance);
   }
-  speechRows.forEach(row => {
+
+  speechRows.forEach((row) => {
     const button = row.querySelector(".say");
     button?.addEventListener("click", () => {
-      const text = row.querySelector(".speech__en")?.textContent || "";
+      isPlayingSequence = false;
+      const text = row.querySelector(".speech__en")?.textContent?.trim() || "";
       speak(text, row);
     });
   });
+
   playAll?.addEventListener("click", () => {
     if (!supportsSpeech) {
       if (speechNote) speechNote.hidden = false;
       return;
     }
+
     stopSpeech();
-    speechIndex = 0;
-    const next = () => {
-      if (speechIndex >= speechRows.length) return;
-      const row = speechRows[speechIndex++];
-      const text = row.querySelector(".speech__en")?.textContent || "";
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-US";
-      utterance.rate = Number(speed?.value || 0.9);
-      row.classList.add("is-playing");
-      utterance.onend = () => {
-        row.classList.remove("is-playing");
-        next();
-      };
-      utterance.onerror = () => row.classList.remove("is-playing");
-      window.speechSynthesis.speak(utterance);
+    isPlayingSequence = true;
+    let index = 0;
+
+    const playNext = () => {
+      if (!isPlayingSequence || index >= speechRows.length) {
+        isPlayingSequence = false;
+        return;
+      }
+      const row = speechRows[index++];
+      const text = row.querySelector(".speech__en")?.textContent?.trim() || "";
+      speak(text, row, Number(speed?.value || 0.9), playNext, false);
     };
-    next();
+
+    playNext();
   });
+
   stopAll?.addEventListener("click", stopSpeech);
-  document.querySelectorAll("[data-say]").forEach(button => {
-    button.addEventListener("click", () => speak(button.dataset.say, button.closest("li")));
+
+  document.querySelectorAll("[data-say]").forEach((button) => {
+    button.addEventListener("click", () => {
+      isPlayingSequence = false;
+      speak(button.dataset.say, button.closest("li"));
+    });
   });
 
   // Flash cards
-  document.querySelectorAll(".flash__card").forEach(card => {
+  document.querySelectorAll(".flash__card").forEach((card) => {
     card.addEventListener("click", () => {
       card.classList.toggle("is-flipped");
       card.setAttribute("aria-pressed", String(card.classList.contains("is-flipped")));
@@ -207,71 +271,128 @@
   const quizRoot = document.querySelector("#quiz");
   if (quizRoot) {
     const questions = [
-      { q: "HTML ning asosiy vazifasi nima?", hint: "Sahifaning tuzilishi haqida o‘ylang.", options: ["Dizayn berish", "Sahifa strukturasini yaratish", "Ma’lumotlar bazasini boshqarish"], answer: 1 },
-      { q: "CSS nima uchun ishlatiladi?", hint: "Rang, shrift va joylashuv.", options: ["Sahifani bezash", "Server yaratish", "Matnni tarjima qilish"], answer: 0 },
-      { q: "JavaScript saytga nima qo‘shadi?", hint: "Tugma bosilganda nima sodir bo‘lishi mumkin?", options: ["Faqat rang", "Interaktivlik", "Faqat rasm"], answer: 1 },
-      { q: "Responsive dizayn nimani anglatadi?", hint: "Telefon va kompyuter ekranlarini eslang.", options: ["Faqat katta ekranga moslashish", "Saytni turli ekranlarga moslash", "Saytni internetdan uzish"], answer: 1 },
-      { q: "Git nima uchun kerak?", hint: "Loyihadagi o‘zgarishlar tarixini saqlaydi.", options: ["Rasm chizish", "Versiya nazorati", "Brauzer ochish"], answer: 1 }
+      {
+        q: "HTML ning asosiy vazifasi nima?",
+        hint: "Sahifaning tuzilishi haqida o‘ylang.",
+        options: ["Dizayn berish", "Sahifa strukturasini yaratish", "Ma’lumotlar bazasini boshqarish"],
+        answer: 1
+      },
+      {
+        q: "CSS nima uchun ishlatiladi?",
+        hint: "Rang, shrift va joylashuv.",
+        options: ["Sahifani bezash", "Server yaratish", "Matnni tarjima qilish"],
+        answer: 0
+      },
+      {
+        q: "JavaScript saytga nima qo‘shadi?",
+        hint: "Tugma bosilganda nima sodir bo‘lishi mumkin?",
+        options: ["Faqat rang", "Interaktivlik", "Faqat rasm"],
+        answer: 1
+      },
+      {
+        q: "Responsive dizayn nimani anglatadi?",
+        hint: "Telefon va kompyuter ekranlarini eslang.",
+        options: ["Faqat katta ekranga moslashish", "Saytni turli ekranlarga moslash", "Saytni internetdan uzish"],
+        answer: 1
+      },
+      {
+        q: "Git nima uchun kerak?",
+        hint: "Loyihadagi o‘zgarishlar tarixini saqlaydi.",
+        options: ["Rasm chizish", "Versiya nazorati", "Brauzer ochish"],
+        answer: 1
+      }
     ];
+
     const count = document.querySelector("#quiz-count");
     const question = document.querySelector("#quiz-q");
     const hint = document.querySelector("#quiz-hint");
     const options = document.querySelector("#quiz-options");
     const feedback = document.querySelector("#quiz-feedback");
     const next = document.querySelector("#quiz-next");
+
     let current = 0;
     let score = 0;
+    let finished = false;
+
     function renderQuestion() {
+      finished = false;
       const item = questions[current];
-      count.textContent = `Savol ${current + 1} / ${questions.length}`;
-      question.textContent = item.q;
-      hint.textContent = item.hint;
-      feedback.textContent = "";
-      options.replaceChildren();
-      next.hidden = true;
-      item.options.forEach((label, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "option";
-        button.textContent = label;
-        button.addEventListener("click", () => {
-          [...options.children].forEach((option, optionIndex) => {
-            option.disabled = true;
-            if (optionIndex === item.answer) option.classList.add("is-right");
+      if (count) count.textContent = `Savol ${current + 1} / ${questions.length}`;
+      if (question) question.textContent = item.q;
+      if (hint) hint.textContent = item.hint;
+      if (feedback) feedback.textContent = "";
+      if (options) {
+        options.replaceChildren();
+        item.options.forEach((label, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "option";
+          button.textContent = label;
+
+          button.addEventListener("click", () => {
+            [...options.children].forEach((option, optionIndex) => {
+              option.disabled = true;
+              if (optionIndex === item.answer) option.classList.add("is-right");
+            });
+
+            if (index === item.answer) {
+              score++;
+              if (feedback) feedback.textContent = "To‘g‘ri javob!";
+            } else {
+              button.classList.add("is-wrong");
+              if (feedback) {
+                feedback.textContent = `Noto‘g‘ri. To‘g‘ri javob: ${item.options[item.answer]}`;
+              }
+            }
+
+            if (next) {
+              next.hidden = false;
+              next.textContent = current === questions.length - 1 ? "Natijani ko‘rish" : "Keyingi savol";
+            }
           });
-          if (index === item.answer) {
-            score++;
-            feedback.textContent = "To‘g‘ri javob!";
-          } else {
-            button.classList.add("is-wrong");
-            feedback.textContent = `Noto‘g‘ri. To‘g‘ri javob: ${item.options[item.answer]}`;
-          }
-          next.hidden = false;
-          next.textContent = current === questions.length - 1 ? "Natijani ko‘rish" : "Keyingi savol";
+
+          options.appendChild(button);
         });
-        options.appendChild(button);
-      });
+      }
+      if (next) next.hidden = true;
     }
-    next.addEventListener("click", () => {
+
+    function showResult() {
+      finished = true;
+      if (count) count.textContent = "Test yakunlandi";
+      if (question) {
+        question.textContent = `Siz ${questions.length} savoldan ${score} tasiga to‘g‘ri javob berdingiz.`;
+      }
+      if (hint) {
+        hint.textContent =
+          score === questions.length
+            ? "Ajoyib natija! Barcha savollarga to‘g‘ri javob berdingiz."
+            : "Mavzuni yana bir bor ko‘rib chiqing va qayta urinib ko‘ring.";
+      }
+      if (options) options.replaceChildren();
+      if (feedback) feedback.textContent = "";
+      if (next) {
+        next.hidden = false;
+        next.textContent = "Qayta boshlash";
+      }
+    }
+
+    next?.addEventListener("click", () => {
+      if (finished) {
+        current = 0;
+        score = 0;
+        renderQuestion();
+        return;
+      }
+
       current++;
       if (current < questions.length) {
         renderQuestion();
       } else {
-        count.textContent = "Test yakunlandi";
-        question.textContent = `Siz ${questions.length} savoldan ${score} tasiga to‘g‘ri javob berdingiz.`;
-        hint.textContent = score === questions.length ? "Ajoyib natija! Barcha savollarga to‘g‘ri javob berdingiz." : "Mavzuni yana bir bor ko‘rib chiqing va qayta urinib ko‘ring.";
-        options.replaceChildren();
-        feedback.textContent = "";
-        next.hidden = false;
-        next.textContent = "Qayta boshlash";
-        next.onclick = () => {
-          current = 0;
-          score = 0;
-          next.onclick = null;
-          renderQuestion();
-        };
+        showResult();
       }
     });
+
     renderQuestion();
   }
 })();
