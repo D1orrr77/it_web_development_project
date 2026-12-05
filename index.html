@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web dasturlash | HTML, CSS va JavaScript</title>
+  <meta name="description" content="Web dasturlash asoslari: HTML, CSS, JavaScript, responsive dizayn va xavfsiz sayt yaratish.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-lang="both" data-page="article">
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html" aria-label="Bosh sahifa">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="brand__name">Web dasturlash</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menyuni ochish"><span></span></button>
+      <nav class="menu" id="menu" aria-label="Asosiy menyu">
+        <a href="#kirish">Kirish</a>
+        <a href="#texnologiyalar">Texnologiyalar</a>
+        <a href="#jarayon">Jarayon</a>
+        <a href="#xavfsizlik">Xavfsizlik</a>
+        <a href="#lugat">Lug‘at</a>
+        <a class="menu__cta" href="poster.html">Plakat sahifasi</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Til tanlash">
+        <button type="button" data-set-lang="both" aria-pressed="true">UZ + EN</button>
+        <button type="button" data-set-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="tag">IT mavzu 01</p>
+          <h1>Web dasturlash olamiga sayohat</h1>
+          <p class="hero__en">Build the web, one line at a time</p>
+          <p class="hero__lead t-uz">Web dasturlash — internetda ishlaydigan sayt va ilovalarni yaratish jarayoni. Uning asosida HTML, CSS va JavaScript kabi texnologiyalar turadi.</p>
+          <p class="hero__lead t-en">Web development is the process of creating websites and applications for the internet. HTML, CSS and JavaScript are its core technologies.</p>
+          <ul class="chips" aria-label="Web texnologiyalari">
+            <li><a href="#texnologiyalar" data-open-tool="chatgpt" data-tool="chatgpt">HTML</a></li>
+            <li><a href="#texnologiyalar" data-open-tool="claude" data-tool="claude">CSS</a></li>
+            <li><a href="#texnologiyalar" data-open-tool="gemini" data-tool="gemini">JavaScript</a></li>
+            <li><a href="#texnologiyalar" data-open-tool="midjourney" data-tool="midjourney">Responsive</a></li>
+            <li><a href="#texnologiyalar" data-open-tool="copilot" data-tool="copilot">Git</a></li>
+          </ul>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#texnologiyalar">Texnologiyalarni ko‘rish</a>
+            <a class="btn btn--line" href="poster.html">Qisqa taqdimot</a>
+          </div>
+        </div>
+        <div class="hero__art">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" width="560" height="440" alt="Dasturchining ish stoli, noutbuk va kod muharriri">
+        </div>
+      </div>
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="section" id="kirish">
+      <div class="container">
+        <header class="section__head">
+          <h2>Web dasturlash nima?</h2>
+          <p class="t-en">What is web development?</p>
+        </header>
+        <div class="split">
+          <div>
+            <p class="t-uz">Web dasturlash brauzer orqali foydalaniladigan sahifalar va internet xizmatlarini yaratishni anglatadi. Masalan, yangiliklar portali, internet-do‘kon, ta’lim platformasi yoki shaxsiy portfolio — bularning barchasi web loyiha hisoblanadi.</p>
+            <p class="t-en">Web development creates pages and online services that people use in a browser. Examples include news websites, online shops, learning platforms and personal portfolios.</p>
+          </div>
+          <div>
+            <h3 class="h-small">Frontend va backend</h3>
+            <p class="t-uz">Frontend — foydalanuvchi ko‘radigan va ishlatadigan qism. Backend esa server, ma’lumotlar bazasi va saytning ichki mantiqi bilan shug‘ullanadi. Ikkala qism birgalikda to‘liq web xizmatni hosil qiladi.</p>
+            <p class="t-en">Frontend is the part users see and interact with. Backend handles the server, database and application logic. Together they create a complete web service.</p>
+          </div>
+        </div>
+        <h3 class="h-small mt">Sayt qanday yaratiladi?</h3>
+        <ol class="steps">
+          <li><strong>Reja tuzish</strong><span>Sayt maqsadi va foydalanuvchilarini aniqlash.</span></li>
+          <li><strong>Struktura</strong><span>HTML yordamida sahifa bo‘limlarini yaratish.</span></li>
+          <li><strong>Dizayn va funksiya</strong><span>CSS bilan ko‘rinish, JavaScript bilan harakat qo‘shish.</span></li>
+          <li><strong>Sinash</strong><span>Turli ekranlarda tekshirish va xatolarni tuzatish.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="texnologiyalar">
+      <div class="container">
+        <header class="section__head">
+          <h2>Frontendning asosiy texnologiyalari</h2>
+          <p class="t-en">The core technologies of frontend development</p>
+        </header>
+        <div class="tabs" role="tablist" aria-label="Web texnologiyalari">
+          <button class="tab is-active" role="tab" id="tab-chatgpt" aria-controls="panel-chatgpt" aria-selected="true" data-tool="chatgpt">HTML</button>
+          <button class="tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false" tabindex="-1" data-tool="claude">CSS</button>
+          <button class="tab" role="tab" id="tab-gemini" aria-controls="panel-gemini" aria-selected="false" tabindex="-1" data-tool="gemini">JavaScript</button>
+          <button class="tab" role="tab" id="tab-midjourney" aria-controls="panel-midjourney" aria-selected="false" tabindex="-1" data-tool="midjourney">Responsive</button>
+          <button class="tab" role="tab" id="tab-copilot" aria-controls="panel-copilot" aria-selected="false" tabindex="-1" data-tool="copilot">Git</button>
+        </div>
+
+        <article class="tool is-active" id="panel-chatgpt" role="tabpanel" aria-labelledby="tab-chatgpt" data-tool="chatgpt">
+          <img class="tool__img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85" width="480" height="320" alt="HTML va kod muharriri" loading="lazy">
+          <div class="tool__body">
+            <p class="tool__meta">01 — Sahifa strukturasi</p><h3>HTML</h3>
+            <p class="t-uz">HTML (HyperText Markup Language) web sahifaning tuzilishini belgilaydi. Sarlavha, matn, rasm, havola, jadval va formalar HTML elementlari yordamida joylashtiriladi.</p>
+            <p class="t-en">HTML defines the structure of a web page. Headings, paragraphs, images, links, tables and forms are placed using HTML elements.</p>
+            <h4>Nimaga kerak <span class="t-en">Used for</span></h4>
+            <ul class="ticks"><li>Sahifa bo‘limlarini yaratish <span class="t-en">Create page sections</span></li><li>Matn va rasmlarni joylashtirish <span class="t-en">Add text and images</span></li><li>Havola va formalar yaratish <span class="t-en">Build links and forms</span></li><li>Kontentga semantik ma’no berish <span class="t-en">Add semantic meaning</span></li></ul>
+            <div class="prompt"><p><span class="prompt__label">Namuna kod</span><span class="prompt__text">&lt;h1&gt;Mening birinchi saytim&lt;/h1&gt;</span></p><button class="copy" type="button" data-copy>Nusxa olish</button></div>
+            <p class="warn">HTML dasturlash tili emas, belgilash tilidir.</p>
+          </div>
+        </article>
+
+        <article class="tool" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude" data-tool="claude" hidden>
+          <img class="tool__img" src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=900&q=85" width="480" height="320" alt="CSS kodlari va rangli web dizayn" loading="lazy">
+          <div class="tool__body">
+            <p class="tool__meta">02 — Tashqi ko‘rinish</p><h3>CSS</h3>
+            <p class="t-uz">CSS (Cascading Style Sheets) HTML elementlarining ko‘rinishini boshqaradi. Rang, shrift, oraliq, joylashuv, animatsiya va ekran o‘lchamiga moslashuv CSS orqali beriladi.</p>
+            <p class="t-en">CSS controls how HTML elements look. It defines colors, fonts, spacing, layouts, animations and responsive behavior.</p>
+            <h4>Nimaga kerak <span class="t-en">Used for</span></h4>
+            <ul class="ticks"><li>Rang va shriftlarni belgilash <span class="t-en">Set colors and fonts</span></li><li>Elementlarni joylashtirish <span class="t-en">Arrange elements</span></li><li>Grid va Flexbox ishlatish <span class="t-en">Use Grid and Flexbox</span></li><li>Saytni chiroyli ko‘rsatish <span class="t-en">Style the interface</span></li></ul>
+            <div class="prompt"><p><span class="prompt__label">Namuna kod</span><span class="prompt__text">h1 { color: #14213d; text-align: center; }</span></p><button class="copy" type="button" data-copy>Nusxa olish</button></div>
+            <p class="warn">Bir xil dizaynni qayta ishlatish uchun umumiy CSS klasslaridan foydalaning.</p>
+          </div>
+        </article>
+
+        <article class="tool" id="panel-gemini" role="tabpanel" aria-labelledby="tab-gemini" data-tool="gemini" hidden>
+          <img class="tool__img" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=900&q=85" width="480" height="320" alt="JavaScript dasturlash kodi" loading="lazy">
+          <div class="tool__body">
+            <p class="tool__meta">03 — Interaktivlik</p><h3>JavaScript</h3>
+            <p class="t-uz">JavaScript saytga interaktiv imkoniyatlar qo‘shadi. Tugma bosilganda menyu ochilishi, forma tekshirilishi, ma’lumot yangilanishi yoki sahifada dinamik o‘zgarishlar yuz berishi mumkin.</p>
+            <p class="t-en">JavaScript adds interactivity to websites. It can open menus, validate forms, update content and respond to user actions.</p>
+            <h4>Nimaga kerak <span class="t-en">Used for</span></h4>
+            <ul class="ticks"><li>Tugma va menyularni boshqarish <span class="t-en">Control buttons and menus</span></li><li>Formalarni tekshirish <span class="t-en">Validate forms</span></li><li>Dinamik kontent yaratish <span class="t-en">Update dynamic content</span></li><li>Server bilan ma’lumot almashish <span class="t-en">Communicate with servers</span></li></ul>
+            <div class="prompt"><p><span class="prompt__label">Namuna kod</span><span class="prompt__text">button.addEventListener('click', () =&gt; alert('Salom!'));</span></p><button class="copy" type="button" data-copy>Nusxa olish</button></div>
+            <p class="warn">JavaScript kodini kichik funksiyalarga ajratish uni tushunishni osonlashtiradi.</p>
+          </div>
+        </article>
+
+        <article class="tool" id="panel-midjourney" role="tabpanel" aria-labelledby="tab-midjourney" data-tool="midjourney" hidden>
+          <img class="tool__img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" width="480" height="320" alt="Turli ekranlarda web sahifa" loading="lazy">
+          <div class="tool__body">
+            <p class="tool__meta">04 — Moslashuvchan dizayn</p><h3>Responsive design</h3>
+            <p class="t-uz">Responsive dizayn saytning telefon, planshet va kompyuter ekranlarida qulay ko‘rinishini ta’minlaydi. Bunda moslashuvchan o‘lchamlar, CSS Grid, Flexbox va media query ishlatiladi.</p>
+            <p class="t-en">Responsive design makes a website comfortable to use on phones, tablets and desktops with flexible layouts and media queries.</p>
+            <h4>Nimaga kerak <span class="t-en">Used for</span></h4>
+            <ul class="ticks"><li>Mobil ekranlarga moslashish <span class="t-en">Adapt to mobile screens</span></li><li>Matnni o‘qishni qulay qilish <span class="t-en">Improve readability</span></li><li>Elementlar joyini o‘zgartirish <span class="t-en">Rearrange elements</span></li><li>Foydalanuvchi tajribasini yaxshilash <span class="t-en">Improve user experience</span></li></ul>
+            <div class="prompt"><p><span class="prompt__label">Namuna kod</span><span class="prompt__text">@media (max-width: 600px) { .container { width: 100%; } }</span></p><button class="copy" type="button" data-copy>Nusxa olish</button></div>
+            <p class="warn">Saytni faqat kompyuterda emas, kichik ekranlarda ham sinab ko‘ring.</p>
+          </div>
+        </article>
+
+        <article class="tool" id="panel-copilot" role="tabpanel" aria-labelledby="tab-copilot" data-tool="copilot" hidden>
+          <img class="tool__img" src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=900&q=85" width="480" height="320" alt="Git versiya nazorati va dasturchilar hamkorligi" loading="lazy">
+          <div class="tool__body">
+            <p class="tool__meta">05 — Versiya nazorati</p><h3>Git va GitHub</h3>
+            <p class="t-uz">Git koddagi o‘zgarishlar tarixini saqlash va oldingi holatga qaytish imkonini beradi. GitHub esa loyihalarni internetda saqlash, ulashish va jamoa bilan hamkorlik qilish uchun ishlatiladi.</p>
+            <p class="t-en">Git tracks code changes and helps developers return to earlier versions. GitHub hosts projects and supports collaboration.</p>
+            <h4>Nimaga kerak <span class="t-en">Used for</span></h4>
+            <ul class="ticks"><li>Kod tarixini saqlash <span class="t-en">Track code history</span></li><li>O‘zgarishlarni solishtirish <span class="t-en">Compare changes</span></li><li>Jamoa bilan ishlash <span class="t-en">Collaborate with a team</span></li><li>Loyihani internetda joylash <span class="t-en">Host a project online</span></li></ul>
+            <div class="prompt"><p><span class="prompt__label">Namuna buyruq</span><span class="prompt__text">git add . &amp;&amp; git commit -m "First version"</span></p><button class="copy" type="button" data-copy>Nusxa olish</button></div>
+            <p class="warn">Muhim o‘zgarishlardan keyin muntazam commit yarating.</p>
+          </div>
+        </article>
+
+        <h3 class="h-small mt">Texnologiyalarni taqqoslash <span class="t-en">Quick comparison</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Texnologiya</th><th scope="col">Vazifasi</th><th scope="col">Natija</th><th scope="col">Qayerda ishlaydi</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="dot" data-tool="chatgpt"></span>HTML</th><td>Struktura</td><td>Sarlavha, matn, rasm</td><td>Brauzer</td></tr>
+              <tr><th scope="row"><span class="dot" data-tool="claude"></span>CSS</th><td>Dizayn</td><td>Rang, joylashuv, shrift</td><td>Brauzer</td></tr>
+              <tr><th scope="row"><span class="dot" data-tool="gemini"></span>JavaScript</th><td>Mantiq va interaktivlik</td><td>Harakat va dinamik kontent</td><td>Brauzer / server</td></tr>
+              <tr><th scope="row"><span class="dot" data-tool="midjourney"></span>Responsive</th><td>Moslashuv</td><td>Har xil ekran uchun qulaylik</td><td>Turli qurilmalar</td></tr>
+              <tr><th scope="row"><span class="dot" data-tool="copilot"></span>Git</th><td>Versiya nazorati</td><td>O‘zgarishlar tarixi</td><td>Lokal / bulut</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="jarayon">
+      <div class="container">
+        <header class="section__head"><h2>Frontend dasturchi nimalar qiladi?</h2><p class="t-en">What does a frontend developer do?</p></header>
+        <ul class="grid grid--5">
+          <li class="card"><h3 class="h-small">Dizaynni o‘rganish</h3><p class="t-uz">Figma maketini tahlil qilib, sahifa tuzilishini rejalashtiradi.</p><p class="t-en">Studies the design and plans the page structure.</p></li>
+          <li class="card"><h3 class="h-small">Kod yozish</h3><p class="t-uz">HTML, CSS va JavaScript yordamida sahifa yaratadi.</p><p class="t-en">Builds pages with HTML, CSS and JavaScript.</p></li>
+          <li class="card"><h3 class="h-small">Moslashtirish</h3><p class="t-uz">Saytni telefon va planshet ekranlariga moslaydi.</p><p class="t-en">Adapts the site to mobile and tablet screens.</p></li>
+          <li class="card"><h3 class="h-small">Sinov</h3><p class="t-uz">Tugmalar, havolalar va formalar to‘g‘ri ishlashini tekshiradi.</p><p class="t-en">Tests buttons, links and forms.</p></li>
+          <li class="card"><h3 class="h-small">Yangilash</h3><p class="t-uz">Fikr-mulohazalar asosida saytni yaxshilaydi.</p><p class="t-en">Improves the site using feedback.</p></li>
+        </ul>
+        <div class="formula">
+          <div>
+            <h3>Oddiy web sahifa formulasi</h3>
+            <p class="t-uz">Uchta asosiy texnologiya birgalikda ishlaydi:</p><p class="t-en">Three core technologies work together:</p>
+            <ul class="formula__parts">
+              <li><strong>HTML</strong> Sahifa skeleti</li><li><strong>CSS</strong> Tashqi ko‘rinish</li><li><strong>JavaScript</strong> Interaktiv harakat</li><li><strong>Natija</strong> Ishlaydigan web sahifa</li>
+            </ul>
+          </div>
+          <blockquote class="formula__example"><p><mark>HTML kontentni joylaydi.</mark> <mark>CSS uni bezaydi.</mark> <mark>JavaScript foydalanuvchi harakatiga javob beradi.</mark> <mark>Birgalikda zamonaviy sayt hosil bo‘ladi.</mark></p></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <header class="section__head"><h2>Afzalliklari va qiyinchiliklari</h2><p class="t-en">Benefits and challenges</p></header>
+        <div class="split">
+          <div class="panel panel--good"><h3>Afzalliklari</h3><ul class="ticks"><li>Ijodiy g‘oyalarni real saytga aylantirish</li><li>Masofadan ishlash imkoniyati</li><li>Doimiy o‘rganish va rivojlanish</li><li>Turli sohalar uchun mahsulot yaratish</li></ul><p class="t-en">Web development combines creativity, problem solving and continuous learning.</p></div>
+          <div class="panel panel--bad"><h3>Qiyinchiliklari</h3><ul class="crosses"><li>Texnologiyalar tez yangilanadi</li><li>Brauzerlarda farqli natijalar chiqishi mumkin</li><li>Xatolarni topish vaqt oladi</li><li>Xavfsizlik va tezlikka e’tibor kerak</li></ul><p class="t-en">Developers must test carefully and keep their skills up to date.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="xavfsizlik">
+      <div class="container">
+        <header class="section__head"><h2>Sayt xavfsizligi va sifat</h2><p class="t-en">Website security and quality</p></header>
+        <div class="split">
+          <div>
+            <p class="t-uz">Yaxshi sayt nafaqat chiroyli, balki xavfsiz va qulay ham bo‘lishi kerak. Foydalanuvchi ma’lumotlarini himoya qilish, kuchli parollardan foydalanish, HTTPS ulanishini yoqish va noma’lum kodlarni tekshirish muhim.</p>
+            <p class="remember"><strong>Remember</strong>A good website should be accessible, responsive, secure and easy to use. Test your code before publishing it.</p>
+          </div>
+          <div class="check" aria-labelledby="check-title">
+            <h3 class="h-small" id="check-title">Saytni topshirishdan oldin tekshiring</h3>
+            <ul>
+              <li><label><input type="checkbox"> Barcha havolalar ishlaydi</label></li>
+              <li><label><input type="checkbox"> Telefon ekranida sahifa buzilmaydi</label></li>
+              <li><label><input type="checkbox"> Rasmlarga alt tavsifi yozilgan</label></li>
+              <li><label><input type="checkbox"> Forma maydonlari tekshiriladi</label></li>
+              <li><label><input type="checkbox"> Maxfiy ma’lumotlar ochiq saqlanmaydi</label></li>
+              <li><label><input type="checkbox"> Koddagi xatolar tuzatilgan</label></li>
+            </ul>
+            <div class="meter" aria-live="polite"><div class="meter__bar"><span id="meter-fill"></span></div><p id="meter-text">0 / 6 bajarildi</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <header class="section__head"><h2>Web texnologiyalari hayotimizda</h2><p class="t-en">Web technology in everyday life</p></header>
+        <ul class="grid grid--5 examples">
+          <li class="card" data-tool="chatgpt"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" width="480" height="320" alt="Onlayn ta’lim platformasidan foydalanayotgan talabalar" loading="lazy"><h3 class="h-small">Ta’lim</h3><p class="t-uz">Onlayn darslar va elektron kutubxonalar.</p><p class="t-en">Online lessons and digital libraries.</p></li>
+          <li class="card" data-tool="claude"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" width="480" height="320" alt="Internet orqali xarid qilish" loading="lazy"><h3 class="h-small">Savdo</h3><p class="t-uz">Internet-do‘konlar va to‘lov tizimlari.</p><p class="t-en">Online stores and payment systems.</p></li>
+          <li class="card" data-tool="gemini"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" width="480" height="320" alt="Masofaviy aloqa va videomuloqot" loading="lazy"><h3 class="h-small">Aloqa</h3><p class="t-uz">Xabar almashish va videomuloqot xizmatlari.</p><p class="t-en">Messaging and video communication.</p></li>
+          <li class="card" data-tool="midjourney"><img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80" width="480" height="320" alt="Portfolio web sahifa dizayni" loading="lazy"><h3 class="h-small">Portfolio</h3><p class="t-uz">Mutaxassislar ishlarini namoyish etadigan sahifalar.</p><p class="t-en">Websites that showcase professional work.</p></li>
+          <li class="card" data-tool="copilot"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" width="480" height="320" alt="Zamonaviy ofisda jamoaviy ish" loading="lazy"><h3 class="h-small">Biznes</h3><p class="t-uz">Kompaniya saytlari va mijozlar xizmatlari.</p><p class="t-en">Company websites and customer services.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section__head"><h2>Web rivojlanishining qisqa tarixi</h2><p class="t-en">A short history of the web</p></header>
+        <ol class="timeline">
+          <li><time>1989</time><p>Tim Berners-Lee World Wide Web g‘oyasini taklif qildi.</p></li>
+          <li><time>1991</time><p>Birinchi ommaviy web-sayt ishga tushirildi.</p></li>
+          <li data-tool="chatgpt"><time>1993</time><p>Mosaic brauzeri webdan foydalanishni keng ommaga yaqinlashtirdi.</p></li>
+          <li data-tool="claude"><time>1996</time><p>CSS web sahifalarning ko‘rinishini boshqarish uchun taqdim etildi.</p></li>
+          <li data-tool="gemini"><time>1995</time><p>JavaScript web sahifalarga interaktivlik olib kirdi.</p></li>
+          <li data-tool="midjourney"><time>2010-yillar</time><p>Responsive dizayn mobil qurilmalar uchun muhim standartga aylandi.</p></li>
+          <li data-tool="copilot"><time>Bugun</time><p>Web texnologiyalari murakkab ilovalar va xizmatlarni yaratishda qo‘llanmoqda.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="lugat">
+      <div class="container">
+        <header class="section__head"><h2>Foydali IT so‘zlari</h2><p class="t-en">Useful web development vocabulary</p></header>
+        <div class="vocab-tools">
+          <label for="vocab-search" class="sr-only">So‘z qidirish</label>
+          <input id="vocab-search" type="search" placeholder="So‘z qidirish: website, code..." autocomplete="off">
+          <p id="vocab-count" aria-live="polite"></p>
+        </div>
+        <div class="table-wrap">
+          <table class="vocab">
+            <thead><tr><th scope="col">English</th><th scope="col">O‘zbekcha</th><th scope="col"><span class="sr-only">Eshitish</span></th></tr></thead>
+            <tbody id="vocab-body">
+              <tr><td>Website</td><td>Veb-sayt</td><td><button class="say" type="button" data-say="Website" aria-label="Eshitish: Website">▶</button></td></tr>
+              <tr><td>Web development</td><td>Web dasturlash</td><td><button class="say" type="button" data-say="Web development" aria-label="Eshitish: Web development">▶</button></td></tr>
+              <tr><td>Frontend</td><td>Foydalanuvchi ko‘radigan qism</td><td><button class="say" type="button" data-say="Frontend" aria-label="Eshitish: Frontend">▶</button></td></tr>
+              <tr><td>Backend</td><td>Server tomoni</td><td><button class="say" type="button" data-say="Backend" aria-label="Eshitish: Backend">▶</button></td></tr>
+              <tr><td>Markup</td><td>Belgilash</td><td><button class="say" type="button" data-say="Markup" aria-label="Eshitish: Markup">▶</button></td></tr>
+              <tr><td>Style</td><td>Uslub, bezak</td><td><button class="say" type="button" data-say="Style" aria-label="Eshitish: Style">▶</button></td></tr>
+              <tr><td>Function</td><td>Funksiya</td><td><button class="say" type="button" data-say="Function" aria-label="Eshitish: Function">▶</button></td></tr>
+              <tr><td>Responsive</td><td>Turli ekranga moslashuvchan</td><td><button class="say" type="button" data-say="Responsive" aria-label="Eshitish: Responsive">▶</button></td></tr>
+              <tr><td>Browser</td><td>Brauzer</td><td><button class="say" type="button" data-say="Browser" aria-label="Eshitish: Browser">▶</button></td></tr>
+              <tr><td>Database</td><td>Ma’lumotlar bazasi</td><td><button class="say" type="button" data-say="Database" aria-label="Eshitish: Database">▶</button></td></tr>
+              <tr><td>Developer</td><td>Dasturchi</td><td><button class="say" type="button" data-say="Developer" aria-label="Eshitish: Developer">▶</button></td></tr>
+              <tr><td>Layout</td><td>Joylashuv</td><td><button class="say" type="button" data-say="Layout" aria-label="Eshitish: Layout">▶</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="vocab-empty" class="empty" hidden>Bunday so‘z topilmadi. Boshqa so‘z yozib ko‘ring.</p>
+      </div>
+    </section>
+
+    <section class="section" id="xulosa">
+      <div class="container conclusion">
+        <div><h2>Xulosa</h2><p class="t-uz">Web dasturlash zamonaviy raqamli dunyoning muhim yo‘nalishlaridan biridir. HTML sahifa tuzilishini, CSS dizaynini, JavaScript esa interaktivligini yaratadi. Responsive dizayn va Git kabi vositalar loyihani sifatli ishlab chiqishga yordam beradi. Eng yaxshi natija muntazam mashq, sinov va yangi bilimlarni o‘rganish orqali keladi.</p><p class="t-en">Web development combines structure, design and interactivity. Practice and continuous learning help developers build better websites.</p></div>
+        <a class="btn btn--solid" href="poster.html">Plakat va nutq sahifasiga o‘tish</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="container site-footer__bar">
+      <p>IT mavzu 01. Web dasturlash</p>
+      <nav aria-label="Pastki menyu"><a href="index.html">Maqola</a><a href="poster.html">Plakat</a><a href="#kirish">Yuqoriga</a></nav>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

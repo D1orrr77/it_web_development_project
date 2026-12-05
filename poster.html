@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plakat va nutq | Web Development</title>
+  <meta name="description" content="Web dasturlash: HTML, CSS, JavaScript, responsive dizayn va mini test.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-lang="both" data-page="poster">
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html" aria-label="Bosh sahifa"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="brand__name">Web dasturlash</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menyuni ochish"><span></span></button>
+      <nav class="menu" id="menu" aria-label="Asosiy menyu">
+        <a href="#texnologiyalar">Texnologiyalar</a><a href="#nutq">Nutq</a><a href="#sozlar">So‘zlar</a><a href="#test">Test</a><a class="menu__cta" href="index.html">To‘liq maqola</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Til tanlash"><button type="button" data-set-lang="both" aria-pressed="true">UZ + EN</button><button type="button" data-set-lang="uz" aria-pressed="false">UZ</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+  <main>
+    <section class="poster-hero">
+      <div class="container poster-hero__inner">
+        <p class="tag">IT mavzu 01</p>
+        <h1>Web Development</h1>
+        <p class="poster-hero__sub">Create modern websites with HTML, CSS and JavaScript</p>
+        <p class="poster-hero__uz">Web dasturlash: HTML, CSS va JavaScript yordamida zamonaviy saytlar yaratish</p>
+      </div>
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="section" id="texnologiyalar">
+      <div class="container">
+        <ul class="pgrid">
+          <li class="pcard" data-tool="chatgpt"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=650&q=80" width="480" height="320" alt="HTML kod muharriri"><h2>HTML</h2><p class="pcard__by">Structure</p><p class="pcard__en">Builds the structure of a web page.</p><p class="pcard__uz">Web sahifaning tuzilishini yaratadi.</p></li>
+          <li class="pcard" data-tool="claude"><img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=650&q=80" width="480" height="320" alt="CSS dizayn kodi"><h2>CSS</h2><p class="pcard__by">Design</p><p class="pcard__en">Controls colors, fonts and layout.</p><p class="pcard__uz">Rang, shrift va joylashuvni boshqaradi.</p></li>
+          <li class="pcard" data-tool="gemini"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=650&q=80" width="480" height="320" alt="JavaScript dasturlash"><h2>JavaScript</h2><p class="pcard__by">Interaction</p><p class="pcard__en">Makes websites interactive.</p><p class="pcard__uz">Saytga interaktivlik qo‘shadi.</p></li>
+          <li class="pcard" data-tool="midjourney"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=650&q=80" width="480" height="320" alt="Turli qurilmalarda web dizayn"><h2>Responsive</h2><p class="pcard__by">Adaptability</p><p class="pcard__en">Adapts pages to different screens.</p><p class="pcard__uz">Sahifani turli ekranlarga moslaydi.</p></li>
+          <li class="pcard" data-tool="copilot"><img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=650&q=80" width="480" height="320" alt="Git versiya nazorati"><h2>Git</h2><p class="pcard__by">Version control</p><p class="pcard__en">Tracks changes in a project.</p><p class="pcard__uz">Loyihadagi o‘zgarishlarni saqlaydi.</p></li>
+        </ul>
+        <aside class="banner"><h2>Remember</h2><p>A great website is useful, responsive, accessible and secure.</p><p class="banner__uz">Yaxshi sayt foydali, moslashuvchan, hammabop va xavfsiz bo‘lishi kerak.</p></aside>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="nutq">
+      <div class="container">
+        <header class="section__head"><h2>Say it in class</h2><p class="t-uz">Sinfda aytish uchun qisqa nutq. Har bir gapni eshitib takrorlang.</p></header>
+        <div class="player" role="group" aria-label="Nutqni eshitish">
+          <button class="btn btn--solid" type="button" id="play-all">Hammasini eshitish</button><button class="btn btn--line" type="button" id="stop-all">To‘xtatish</button>
+          <label class="player__speed">Tezlik <select id="speed"><option value="0.7">Sekin</option><option value="0.9" selected>Oddiy</option><option value="1.1">Tez</option></select></label>
+          <p id="speech-note" class="player__note" hidden>Brauzeringiz ovozli o‘qishni qo‘llamaydi. Matnni o‘zingiz o‘qing.</p>
+        </div>
+        <ol class="speech" id="speech">
+          <li><div><p class="speech__en">Good morning! Today I will talk about web development.</p><p class="speech__uz">Xayrli tong! Bugun web dasturlash haqida gapiraman.</p></div><button class="say" type="button" aria-label="Eshitish: 1-gap">▶</button></li>
+          <li><div><p class="speech__en">Web development is the process of building websites.</p><p class="speech__uz">Web dasturlash saytlar yaratish jarayonidir.</p></div><button class="say" type="button" aria-label="Eshitish: 2-gap">▶</button></li>
+          <li><div><p class="speech__en">HTML creates the structure of a page.</p><p class="speech__uz">HTML sahifaning tuzilishini yaratadi.</p></div><button class="say" type="button" aria-label="Eshitish: 3-gap">▶</button></li>
+          <li><div><p class="speech__en">CSS makes the website beautiful.</p><p class="speech__uz">CSS saytni chiroyli ko‘rinishga keltiradi.</p></div><button class="say" type="button" aria-label="Eshitish: 4-gap">▶</button></li>
+          <li><div><p class="speech__en">JavaScript adds interactive features.</p><p class="speech__uz">JavaScript interaktiv imkoniyatlar qo‘shadi.</p></div><button class="say" type="button" aria-label="Eshitish: 5-gap">▶</button></li>
+          <li><div><p class="speech__en">Responsive design works on phones and computers.</p><p class="speech__uz">Responsive dizayn telefon va kompyuterlarda ishlaydi.</p></div><button class="say" type="button" aria-label="Eshitish: 6-gap">▶</button></li>
+          <li><div><p class="speech__en">Developers test their websites and fix errors.</p><p class="speech__uz">Dasturchilar saytlarini sinaydi va xatolarni tuzatadi.</p></div><button class="say" type="button" aria-label="Eshitish: 7-gap">▶</button></li>
+          <li><div><p class="speech__en">Thank you for your attention!</p><p class="speech__uz">E’tiboringiz uchun rahmat!</p></div><button class="say" type="button" aria-label="Eshitish: 8-gap">▶</button></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="sozlar">
+      <div class="container">
+        <header class="section__head"><h2>Words</h2><p class="t-uz">Kartochkani bosing: tarjimasi chiqadi. Ovozli tugma so‘zni o‘qib beradi.</p></header>
+        <ul class="flash" id="flash">
+          <li><button class="flash__card" type="button" data-en="website" data-uz="veb-sayt" aria-label="website, tarjimasini ko‘rish"><span class="flash__front">website</span><span class="flash__back">veb-sayt</span></button><button class="say say--small" type="button" data-say="website" aria-label="Eshitish: website">▶</button></li>
+          <li><button class="flash__card" type="button" data-en="developer" data-uz="dasturchi" aria-label="developer, tarjimasini ko‘rish"><span class="flash__front">developer</span><span class="flash__back">dasturchi</span></button><button class="say say--small" type="button" data-say="developer" aria-label="Eshitish: developer">▶</button></li>
+          <li><button class="flash__card" type="button" data-en="code" data-uz="kod" aria-label="code, tarjimasini ko‘rish"><span class="flash__front">code</span><span class="flash__back">kod</span></button><button class="say say--small" type="button" data-say="code" aria-label="Eshitish: code">▶</button></li>
+          <li><button class="flash__card" type="button" data-en="design" data-uz="dizayn" aria-label="design, tarjimasini ko‘rish"><span class="flash__front">design</span><span class="flash__back">dizayn</span></button><button class="say say--small" type="button" data-say="design" aria-label="Eshitish: design">▶</button></li>
+          <li><button class="flash__card" type="button" data-en="browser" data-uz="brauzer" aria-label="browser, tarjimasini ko‘rish"><span class="flash__front">browser</span><span class="flash__back">brauzer</span></button><button class="say say--small" type="button" data-say="browser" aria-label="Eshitish: browser">▶</button></li>
+          <li><button class="flash__card" type="button" data-en="responsive" data-uz="moslashuvchan" aria-label="responsive, tarjimasini ko‘rish"><span class="flash__front">responsive</span><span class="flash__back">moslashuvchan</span></button><button class="say say--small" type="button" data-say="responsive" aria-label="Eshitish: responsive">▶</button></li>
+          <li><button class="flash__card" type="button" data-en="function" data-uz="funksiya" aria-label="function, tarjimasini ko‘rish"><span class="flash__front">function</span><span class="flash__back">funksiya</span></button><button class="say say--small" type="button" data-say="function" aria-label="Eshitish: function">▶</button></li>
+          <li><button class="flash__card" type="button" data-en="security" data-uz="xavfsizlik" aria-label="security, tarjimasini ko‘rish"><span class="flash__front">security</span><span class="flash__back">xavfsizlik</span></button><button class="say say--small" type="button" data-say="security" aria-label="Eshitish: security">▶</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="test">
+      <div class="container">
+        <header class="section__head"><h2>Mini test</h2><p class="t-uz">Besh savol. Web dasturlash mavzusini qay darajada tushunganingizni tekshiring.</p></header>
+        <div class="quiz" id="quiz" aria-live="polite">
+          <p class="quiz__count" id="quiz-count"></p><h3 class="quiz__q" id="quiz-q"></h3><p class="quiz__hint" id="quiz-hint"></p><div class="quiz__options" id="quiz-options"></div><p class="quiz__feedback" id="quiz-feedback"></p><button class="btn btn--solid" type="button" id="quiz-next" hidden>Keyingi savol</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="container site-footer__bar"><p>IT mavzu 01. Web dasturlash</p><nav aria-label="Pastki menyu"><a href="index.html">Maqola</a><a href="poster.html">Plakat</a><a href="#texnologiyalar">Yuqoriga</a></nav></div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
